@@ -8,7 +8,7 @@ net/http, паттерны ServeMux, middleware, таймауты, graceful shut
 
 Под `http.Handler` подходит любой тип с методом `ServeHTTP(w, r)`; `http.HandlerFunc` превращает обычную функцию в такой тип; `http.ServeMux` служит хендлером, который по паттерну направляет каждый запрос в другой хендлер. Дальше его обслуживает `http.ListenAndServe(addr, mux)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/#q-71001)
+[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/how-do-you-write-a-minimal-http-server-with-net-http/)
 
 ### 2. Как в хендлере прочитать параметр пути, query-параметр, заголовок и JSON-тело и вернуть JSON-ответ?
 
@@ -54,7 +54,7 @@ func createItem(w http.ResponseWriter, r *http.Request) {
 
 Middleware представляет собой функцию `func(http.Handler) http.Handler`, которая оборачивает следующий хендлер и выполняет код до и после него. Чтобы залогировать статус, нужна обёртка над `ResponseWriter`, а ID запроса передаётся по цепочке в `r.Context()`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/#q-70820)
+[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/what-is-middleware-in-go/)
 
 ### 8. В каком порядке выполняется цепочка middleware вида `a(b(c(mux)))` и где в ней должны стоять request ID, логирование, recovery, CORS и auth?
 
@@ -103,13 +103,13 @@ Middleware отправляет `http.Error`, хотя хендлер уже з�
 
 Хендлеры занимаются только HTTP, сервисный слой держит бизнес-правила, а репозиторий прячет базу данных. Зависимости направлены внутрь и передаются как поля структур, которые один раз собираются в `main`, без глобальных переменных пакета, поэтому каждый тест может собрать свою копию.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/#q-71006)
+[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/how-would-you-structure-a-go-rest-service-into-handler-service-and-repository/)
 
 ### 13. Как бы вы спроектировали REST API для ресурса вроде постов блога: URL, методы, пагинацию и версионирование?
 
 Моделируйте существительные как ресурсы (`/posts`, `/posts/{id}`, `/posts/{id}/comments`), пусть действие передаёт HTTP-метод, возвращайте честные коды ответа, пагинируйте каждый список и версионируйте API так, чтобы существующие клиенты никогда не ломались.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/#q-70821)
+[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/how-would-you-design-a-rest-api-for-a-resource-such-as-blog-posts/)
 
 ### 14. Что бы вы взяли для нового сервиса (стандартный mux из `net/http`, chi, gin, echo или fiber) и чем платите за каждый выбор?
 
@@ -133,7 +133,7 @@ Middleware отправляет `http.Error`, хотя хендлер уже з�
 
 Поймайте сигнал через `signal.NotifyContext`, затем вызовите `srv.Shutdown(ctx)` с новым контекстом с таймаутом: он перестаёт принимать соединения, закрывает простаивающие и ждёт завершения активных запросов. `srv.Close()`, наоборот, рвёт живые соединения, отчего и обрываются текущие запросы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/#q-71008)
+[Полный ответ →](https://irbisa.com/ru/topic/go-http-services/how-do-you-shut-down-a-go-http-server-gracefully-on-sigterm-without-dropping/)
 
 ### 18. Этот хендлер запускает медленный экспорт в фоне и отвечает `202 Accepted`. Что с ним не так?
 

@@ -8,7 +8,7 @@ Multi-stage Docker builds, config and secrets, graceful shutdown, health and rea
 
 A Pod runs one or more containers together; a Deployment keeps N Pods of one version running and rolls them to the next; a Service gives those Pods one stable name and address and sends traffic only to the Ready ones; a ConfigMap holds configuration that becomes env vars or files.
 
-[Full answer →](https://irbisa.com/topic/go-production/#q-71819)
+[Full answer →](https://irbisa.com/topic/go-production/what-do-a-pod-a-deployment-a-service-and-a-configmap-each-do/)
 
 ### 2. How should a Go service get its configuration, what does the 12-factor app say about it, and what happens when a required value is missing?
 

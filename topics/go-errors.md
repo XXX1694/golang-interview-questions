@@ -8,7 +8,7 @@ error values, wrapping with %w, errors.Is/As, panic and recover. Junior · 21 qu
 
 A function that can fail returns an `error` as its last result, and the caller checks `if err != nil` right there; `error` is a built-in interface with a single method, `Error() string`.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70117)
+[Full answer →](https://irbisa.com/topic/go-errors/how-does-error-handling-work-in-go/)
 
 ### 2. What is a sentinel error, how do you declare and compare one, and why is `errors.New("x") == errors.New("x")` false?
 
@@ -20,19 +20,19 @@ A sentinel is a package-level error variable such as `io.EOF` or `sql.ErrNoRows`
 
 An error string is a **fragment, not a sentence**: lowercase, no full stop, no `failed to`. Context is added with `fmt.Errorf("operation: %w", err)`, so the top of the stack reads as one line.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70302)
+[Full answer →](https://irbisa.com/topic/go-errors/what-are-the-conventions-for-the-text-of-a-go-error/)
 
 ### 4. How do you create a custom error type, and when is a type better than `errors.New` or `fmt.Errorf`?
 
 Any type with an `Error() string` method is an error. Define a struct when the caller needs data from the failure (a field name, a status code, a retry delay) and not just a yes/no match.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70118)
+[Full answer →](https://irbisa.com/topic/go-errors/how-do-you-create-a-custom-error-type/)
 
 ### 5. How do `panic` and `recover` work, and where must `recover` be called for it to catch a panic?
 
 `panic` stops normal execution and unwinds the current goroutine, running its deferred calls on the way. `recover` stops the unwinding, but only when called directly by a deferred function of the panicking goroutine; anywhere else it returns `nil`.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70304)
+[Full answer →](https://irbisa.com/topic/go-errors/how-do-panic-and-recover-work/)
 
 ### 6. What is the difference between `panic`, `os.Exit` and `log.Fatal`, and what happens to deferred calls in each case?
 
@@ -44,13 +44,13 @@ Any type with an `Error() string` method is an error. Define a struct when the c
 
 Panic for programmer errors (states that mean the program itself is wrong) and return an `error` for everything that can fail at run time. A `MustX` helper is the sanctioned exception: a panicking twin of `X` for inputs fixed in the source.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70312)
+[Full answer →](https://irbisa.com/topic/go-errors/when-is-it-acceptable-to-panic-instead-of-returning-an-error/)
 
 ### 8. What is the difference between `fmt.Errorf` with `%w` and with `%v`, and when would you deliberately use `%v`?
 
 `%w` wraps: the new error keeps the original value and gets an `Unwrap` method, so `errors.Is` and `errors.As` still find the cause. `%v` only copies the text, and the chain ends there.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70305)
+[Full answer →](https://irbisa.com/topic/go-errors/what-is-the-difference-between-fmt-errorf-with-w-and-with-v/)
 
 ### 9. What does this program print, and where does `errors.Is` stop walking the chain?
 
@@ -79,7 +79,7 @@ It prints `false`, `true`, `false`, then `false true`. `==` sees only the outer 
 
 Use `errors.As(err, &target)`: it walks the same chain as `errors.Is` and assigns the first error of the target's type. A type assertion `err.(*ValidationError)` looks only at the outermost value, which after `%w` is the wrapper.
 
-[Full answer →](https://irbisa.com/topic/go-errors/#q-70307)
+[Full answer →](https://irbisa.com/topic/go-errors/how-do-you-get-a-typed-error-such-as-validationerror-out-of-a-wrapped-chain/)
 
 ### 11. How do you make your own error type work with `errors.Is` and `errors.As`: what do the `Unwrap` and `Is` methods do?
 

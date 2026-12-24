@@ -8,7 +8,7 @@ TCP и модель OSI, DNS, TLS, HTTP/3 и QUIC, балансировщики 
 
 В OSI семь уровней: физический, канальный, сетевой, транспортный, сеансовый, представления и прикладной. В TCP/IP, модели, на которой работает интернет, их четыре: канальный, межсетевой, транспортный и прикладной. IP находится на 3-м уровне, TCP и UDP на 4-м, HTTP на 7-м, а балансировщик работает на 4-м или 7-м.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-networking-security/#q-74801)
+[Полный ответ →](https://irbisa.com/ru/topic/go-networking-security/what-are-the-layers-of-the-osi-and-tcp-ip-models-and-at-which-layer-do-ip-tcp/)
 
 ### 2. Что происходит шаг за шагом между вводом `https://example.com/orders` в браузере и первым байтом ответа?
 
@@ -20,7 +20,7 @@ TCP и модель OSI, DNS, TLS, HTTP/3 и QUIC, балансировщики 
 
 HTTPS устроен как HTTP поверх TLS: рукопожатие согласует шифр и проверяет сертификат сервера, после чего обе стороны шифруют трафик сеансовым ключом, так что он закрыт от посторонних и защищён от подмены.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-networking-security/#q-70825)
+[Полный ответ →](https://irbisa.com/ru/topic/go-networking-security/how-does-https-differ-from-http-what-does-a-tls-handshake-do/)
 
 ### 4. Что такое CORS, какие запросы вызывают preflight `OPTIONS` и почему CORS не защищает API от `curl` или другого сервера?
 

@@ -8,19 +8,19 @@ io and bufio, encoding/json, time, strconv, regexp, embed. Middle · 23 question
 
 `encoding/json` only sees **exported fields**: the ones whose name starts with a capital letter. A struct whose fields are all lowercase marshals to `{}` with a `nil` error.
 
-[Full answer →](https://irbisa.com/topic/go-stdlib/#q-70801)
+[Full answer →](https://irbisa.com/topic/go-stdlib/which-struct-fields-does-encoding-json-encode/)
 
 ### 2. How do you read a file in Go (`os.ReadFile`, `os.Open` with `bufio`, or `io.Copy`), and when do you pick each?
 
 `os.ReadFile` loads a whole file into memory in one call and suits small files such as configs. For anything large or unbounded, `os.Open` the file and stream it as an `io.Reader`: line by line with `bufio.Scanner`, or in chunks with `io.Copy`.
 
-[Full answer →](https://irbisa.com/topic/go-stdlib/#q-70617)
+[Full answer →](https://irbisa.com/topic/go-stdlib/how-do-you-read-a-file-in-go-os-readfile-os-open-with-bufio-or-io-copy/)
 
 ### 3. What does a `bufio.Writer` do with the bytes you write into it, and why must you call `Flush` before closing the file?
 
 `bufio.Writer` keeps your output in an in-memory buffer (4 KB by default) and writes to the underlying file only when the buffer fills or when you call **`Flush`**.
 
-[Full answer →](https://irbisa.com/topic/go-stdlib/#q-70803)
+[Full answer →](https://irbisa.com/topic/go-stdlib/what-does-a-bufio-writer-do-with-the-bytes-you-write-into-it/)
 
 ### 4. What does this print, and what is the right way to turn a number into a string and back?
 
@@ -72,7 +72,7 @@ Every streaming type in the standard library speaks the same two one-method inte
 
 `omitempty` skips only `false`, `0`, `""`, nil pointers and interfaces, and zero-length slices, maps and arrays; a struct is never empty to it, so a zero `time.Time` goes out as `"0001-01-01T00:00:00Z"`. `omitzero` (Go 1.24) skips a field holding its type's zero value.
 
-[Full answer →](https://irbisa.com/topic/go-stdlib/#q-70808)
+[Full answer →](https://irbisa.com/topic/go-stdlib/what-does-omitempty-treat-as-empty/)
 
 ### 11. A webhook relay decodes payloads into `map[string]any` and re-encodes them. What does this print, and why do large ids come out changed?
 
@@ -97,7 +97,7 @@ It prints `float64`, then `{"order_id":12345678901234568}` (one off). Decoding i
 
 Unknown keys are **silently discarded**, so the renamed key vanished and `MaxConns` kept its zero value; known keys are also matched **case-insensitively**, which hides other typos.
 
-[Full answer →](https://irbisa.com/topic/go-stdlib/#q-70810)
+[Full answer →](https://irbisa.com/topic/go-stdlib/config-key-max-conns-became-maxconnections-and-the-service-booted-silently/)
 
 ### 13. Find the bug: some orders get a coupon the customer never entered.
 
@@ -155,7 +155,7 @@ func (e Event) MarshalJSON() ([]byte, error) {
 
 Package `reflect` lets code inspect and change values whose type is known only at run time: their kind, fields, struct tags and methods. `encoding/json`, `fmt`, `text/template` and `database/sql` scanning are built on it, which is how they handle your types without generated code.
 
-[Full answer →](https://irbisa.com/topic/go-stdlib/#q-70621)
+[Full answer →](https://irbisa.com/topic/go-stdlib/what-is-reflection-in-go-where-does-the-standard-library-rely-on-it/)
 
 ### 17. Why is Go's `regexp` guaranteed to run in linear time, and what can it not do?
 

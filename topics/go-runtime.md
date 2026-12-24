@@ -14,7 +14,7 @@ The garbage collector frees memory: Go has no `free` and no manual deallocation 
 
 The runtime runs many goroutines (**G**) on a few OS threads (**M**). A thread may run Go code only while it holds a **P**, one of `GOMAXPROCS` scheduling slots, each with its own run queue, so `P` caps parallelism and keeps scheduling mostly lock-free.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71305)
+[Full answer →](https://irbisa.com/topic/go-runtime/how-does-the-go-scheduler-work/)
 
 ### 3. With `GOMAXPROCS(1)` this program hung forever on Go 1.13 and prints `done` today. Is the Go scheduler cooperative or preemptive, and what changed?
 
@@ -74,7 +74,7 @@ It prints `runtime: goroutine stack exceeds 1000000000-byte limit` and `fatal er
 
 Import `net/http/pprof` on a private port, take `go tool pprof -http=:8081 'http://127.0.0.1:6060/debug/pprof/profile?seconds=30'` under real load, and read `top` and the flame graph by cumulative time.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71124)
+[Full answer →](https://irbisa.com/topic/go-runtime/how-do-you-find-the-function-that-burns-cpu-in-a-go-service-with-pprof/)
 
 ### 8. What is escape analysis? Which of these functions put a value on the heap, and how do you check?
 
@@ -105,13 +105,13 @@ Escape analysis is the compiler deciding, for each value, whether it can outlive
 
 Go uses a **concurrent, non-moving, tri-colour mark-and-sweep** collector: it marks reachable objects while your goroutines keep running, stops the world only twice per cycle, usually for well under a millisecond, and sweeps lazily as memory is reused.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71120)
+[Full answer →](https://irbisa.com/topic/go-runtime/how-does-gos-garbage-collector-work/)
 
 ### 10. What does `GOGC` control, why does a service with a 100 MB live heap use about 200 MB, and what happens when you raise it?
 
 `GOGC` sets how far the heap may grow past the live data before the next cycle: the goal is roughly `live heap + (live heap + stacks + globals) × GOGC/100`. With the default 100, 100 MB of live data means the next cycle starts near 200 MB.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71303)
+[Full answer →](https://irbisa.com/topic/go-runtime/what-does-gogc-control-why-does-a-service-with-a-100-mb-live-heap-use-about-200/)
 
 ### 11. What do `GODEBUG=gctrace=1` and `schedtrace=1000` print, and how do you read a `gctrace` line?
 
@@ -154,7 +154,7 @@ Only the last two hold a thread. A goroutine waiting on a channel or a socket is
 
 The compiler inlines a function whose body costs at most 80 nodes of its syntax tree. The gain is not only a saved call: the inlined body is analysed again inside the caller, so a pointer that escapes from a small constructor can stay on the caller's stack.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71121)
+[Full answer →](https://irbisa.com/topic/go-runtime/how-does-the-go-compiler-decide-what-to-inline/)
 
 ### 15. How does the Go memory allocator work (size classes, `mcache`, `mcentral`, `mheap`), and how does it limit fragmentation without moving objects?
 
@@ -166,7 +166,7 @@ Go's allocator, modelled on TCMalloc, rounds each small object up to one of abou
 
 GC cost follows the **allocation rate**, not the heap size, so the fix is fewer allocations: find the top sites with `-alloc_space`, change them, and prove each change with `allocs/op` before and after.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71309)
+[Full answer →](https://irbisa.com/topic/go-runtime/a-service-spends-a-third-of-its-cpu-in-runtime-mallocgc-and-the-gc-workers/)
 
 ### 17. Find the bug: under load, some API responses contain another request's JSON.
 
@@ -193,19 +193,19 @@ func encode(v any) ([]byte, error) {
 
 **RSS is not the heap.** It also counts goroutine stacks, runtime metadata and free heap pages the allocator kept instead of returning to the OS, while the heap profile shows only sampled live objects as of the last GC.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71310)
+[Full answer →](https://irbisa.com/topic/go-runtime/the-heap-profile-is-flat-at-300-mb-yet-the-containers-rss-stays-at-1-4-gb/)
 
 ### 19. How do you find a memory leak in a Go service, and when do you read `inuse_space` rather than `alloc_space` in a heap profile?
 
 Confirm the live heap keeps growing across GC cycles, then diff two **`inuse_space`** heap profiles taken minutes apart: what grew is the leak. **`alloc_space`** counts everything allocated since start; it explains GC CPU, not leaks.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71304)
+[Full answer →](https://irbisa.com/topic/go-runtime/how-do-you-find-a-memory-leak-in-a-go-service/)
 
 ### 20. A 2 GiB pod with a ~700 MB live heap is OOM-killed during traffic spikes, and an old runbook suggests a 1 GiB ballast. What do you set instead, and what does it count?
 
 Set **`GOMEMLIMIT`** a little below the container limit (about 1.8 GiB for a 2 GiB pod) and keep `GOGC=100`. It is a soft ceiling: as Go's total memory approaches it, the runtime collects more often instead of letting the heap grow into the OOM killer.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71315)
+[Full answer →](https://irbisa.com/topic/go-runtime/a-2-gib-pod-with-a-700-mb-live-heap-is-oom-killed-during-traffic-spikes/)
 
 ### 21. Under load, throughput collapses and `gctrace` shows back-to-back cycles with assist time larger than background marking. What is GC mark assist, and how do you fix it?
 
@@ -235,4 +235,4 @@ A CPU profile samples only goroutines that are **running**, so waiting never sho
 
 A `cgo` call holds its OS thread for its whole duration and costs tens of nanoseconds, against about one for a Go call. The GC cannot see what C keeps, so Go memory C holds on to can be freed or reused, and a value on a goroutine stack moves when the stack grows.
 
-[Full answer →](https://irbisa.com/topic/go-runtime/#q-71316)
+[Full answer →](https://irbisa.com/topic/go-runtime/what-does-a-cgo-call-cost-the-scheduler/)

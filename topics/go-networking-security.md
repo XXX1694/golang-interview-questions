@@ -8,7 +8,7 @@ TCP and the OSI model, DNS, TLS, HTTP/3 and QUIC, load balancers and proxies, We
 
 OSI has seven layers: physical, data link, network, transport, session, presentation, application. TCP/IP, the model the internet runs on, has four: link, internet, transport, application. IP is layer 3, TCP and UDP layer 4, HTTP layer 7, and a load balancer works at 4 or 7.
 
-[Full answer →](https://irbisa.com/topic/go-networking-security/#q-74801)
+[Full answer →](https://irbisa.com/topic/go-networking-security/what-are-the-layers-of-the-osi-and-tcp-ip-models-and-at-which-layer-do-ip-tcp/)
 
 ### 2. What happens, step by step, between typing `https://example.com/orders` into a browser and the first byte of the response?
 
@@ -20,7 +20,7 @@ The browser resolves `example.com` through DNS, opens a TCP connection to port 4
 
 HTTPS is HTTP over TLS: the handshake agrees on a cipher and verifies the server's certificate, then both sides encrypt with a session key, so traffic is private and tamper-evident.
 
-[Full answer →](https://irbisa.com/topic/go-networking-security/#q-70825)
+[Full answer →](https://irbisa.com/topic/go-networking-security/how-does-https-differ-from-http-what-does-a-tls-handshake-do/)
 
 ### 4. What is CORS, which requests trigger a preflight `OPTIONS`, and why does CORS not protect an API from `curl` or another server?
 

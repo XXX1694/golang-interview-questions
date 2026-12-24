@@ -8,7 +8,7 @@ Syntax, zero values, constants and iota, control flow, defer and closures. Junio
 
 Go is a statically typed, compiled language with garbage collection, created at Google in 2007 by Robert Griesemer, Rob Pike and Ken Thompson to build large networked servers with fast builds and simple, readable code.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-69801)
+[Full answer →](https://irbisa.com/topic/go-basics/what-is-go-why-was-it-created/)
 
 ### 2. Which familiar features does Go leave out on purpose (ternary operator, `while`, inheritance, exceptions, overloading) and what does it use instead?
 
@@ -20,49 +20,49 @@ Go leaves out features that add a second way to write the same thing or hide con
 
 A package is all the `.go` files in one directory that share the same `package` clause. You import it by its path (the module path from `go.mod` plus the directory) and only names that start with an **uppercase letter** are visible outside it.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70001)
+[Full answer →](https://irbisa.com/topic/go-basics/what-is-a-package-in-go-how-do-you-import-one/)
 
 ### 4. What is the difference between `go run`, `go build` and `go install`?
 
 All three compile the same way and differ only in where the binary goes: `go run` builds it in a temporary directory, runs it and throws it away; `go build` writes it to the current directory (or to `-o`); `go install` puts it in `$GOBIN`, by default `~/go/bin`.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70005)
+[Full answer →](https://irbisa.com/topic/go-basics/what-is-the-difference-between-go-run-go-build-and-go-install/)
 
 ### 5. What are the ways to declare a variable in Go, and where can you use `:=`?
 
 `var` declares a variable anywhere, with a type, an initial value or both; the short form `:=` declares and infers the type in one step but works **only inside a function body**. At package level every declaration starts with a keyword: `var`, `const`, `type` or `func`.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70003)
+[Full answer →](https://irbisa.com/topic/go-basics/what-are-the-ways-to-declare-a-variable-in-go/)
 
 ### 6. What is a zero value in Go, and what is it for numbers, strings, pointers, slices, maps, channels and structs?
 
 A zero value is what a variable holds when it is declared without an initialiser: `0` for numbers, `false` for `bool`, `""` for strings, `nil` for pointers, slices, maps, channels, functions and interfaces. Structs and arrays get the zero value of every field or element.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70002)
+[Full answer →](https://irbisa.com/topic/go-basics/what-is-a-zero-value-in-go/)
 
 ### 7. What are constants and `iota` in Go, and how do you write an enum?
 
 A constant is a value fixed at compile time (a number, string, boolean or rune) declared with `const`. `iota` is a counter inside a `const` block that starts at 0 and grows by one per line, so a Go enum is a named type plus a block of `iota` constants.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70007)
+[Full answer →](https://irbisa.com/topic/go-basics/what-are-constants-and-iota-in-go/)
 
 ### 8. What size is `int` in Go, and what happens on integer overflow and on division by zero?
 
 `int` and `uint` are 64 bits on 64-bit platforms and 32 bits on 32-bit ones. Integer overflow silently wraps around at run time, integer division by zero panics, and floating-point division by zero gives `+Inf`, `-Inf` or `NaN`.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-69802)
+[Full answer →](https://irbisa.com/topic/go-basics/what-size-is-int-in-go/)
 
 ### 9. How does type conversion work in Go, and why is there no implicit conversion between numeric types?
 
 Every conversion is written out as `T(x)`: Go never converts between numeric types for you, not even `int` to `int64`, because silent conversions are a classic source of overflow and precision bugs. Mixing types is a compile error such as `mismatched types int64 and int`.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70008)
+[Full answer →](https://irbisa.com/topic/go-basics/how-does-type-conversion-work-in-go/)
 
 ### 10. What forms does the `for` loop take in Go, and what can `range` iterate over?
 
 `for` is Go's only loop keyword, in three shapes: the three-clause `for i := 0; i < n; i++`, the condition-only `for cond {}` that plays the role of `while`, and the bare `for {}` that runs until `break` or `return`. `for ... range` iterates over values.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70004)
+[Full answer →](https://irbisa.com/topic/go-basics/what-forms-does-the-for-loop-take-in-go/)
 
 ### 11. What does this loop print, and how do you make the `break` stop the loop?
 
@@ -87,7 +87,7 @@ It prints `run a`, `stopping`, `run b`. `break` leaves the innermost `for`, `swi
 
 A function can return several values, and by convention the last one is an `error`. The blank identifier `_` is a write-only placeholder: it takes a value you are forced to receive but do not need.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-69803)
+[Full answer →](https://irbisa.com/topic/go-basics/how-do-multiple-return-values-work-in-go/)
 
 ### 13. What is a variadic function, and how do you pass a slice to one?
 
@@ -99,7 +99,7 @@ A variadic function takes any number of arguments of one type through its last p
 
 Go always passes by value: the function gets a copy of each argument. To let a function change the caller's variable, or to avoid copying a large struct, pass a pointer; the pointer itself is copied, but both copies point at the same data.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70012)
+[Full answer →](https://irbisa.com/topic/go-basics/how-are-arguments-passed-to-functions-in-go/)
 
 ### 15. What is the difference between `make` and `new`?
 
@@ -111,7 +111,7 @@ Go always passes by value: the function gets a copy of each argument. To let a f
 
 `defer` schedules a call to run when the surrounding function returns, whether by `return` or while a panic unwinds. Deferred calls run in last-in, first-out order, and their arguments are evaluated immediately, at the `defer` statement.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70010)
+[Full answer →](https://irbisa.com/topic/go-basics/how-does-defer-work/)
 
 ### 17. What is the difference between `fmt.Println`, `fmt.Printf` and `fmt.Sprintf`, and what do `%v`, `%+v`, `%#v`, `%T` and `%q` print?
 
@@ -201,13 +201,13 @@ func hashAll(paths []string) (map[string]string, error) {
 
 A closure is a function literal that uses variables of the enclosing function; it captures the variables themselves, not their values. Before Go 1.22 all iterations of a `for` loop shared one loop variable, so closures saw the value it had when the loop ended; since 1.22 each iteration gets its own.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70015)
+[Full answer →](https://irbisa.com/topic/go-basics/what-is-a-closure-in-go/)
 
 ### 23. When does `init()` run relative to imports and package-level variables, and why is putting real work in it discouraged?
 
 `init()` runs once per package, after all imported packages and the package's own variables are initialised and before `main`. Real work does not belong there: it cannot return an error, runs on every import (tests included) and hides global state.
 
-[Full answer →](https://irbisa.com/topic/go-basics/#q-70016)
+[Full answer →](https://irbisa.com/topic/go-basics/when-does-init-run-relative-to-imports-and-package-level-variables/)
 
 ### 24. What is the difference between a type definition `type UserID string` and a type alias `type UserID = string`?
 

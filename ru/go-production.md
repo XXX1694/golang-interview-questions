@@ -8,7 +8,7 @@ Docker multi-stage, конфиг и секреты, graceful shutdown, health и
 
 Pod запускает один или несколько контейнеров вместе; Deployment держит N подов одной версии и выкатывает их на следующую; Service даёт этим подам одно стабильное имя и адрес и шлёт трафик только в Ready-поды; ConfigMap хранит конфигурацию, которая становится переменными окружения или файлами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-production/#q-71819)
+[Полный ответ →](https://irbisa.com/ru/topic/go-production/what-do-a-pod-a-deployment-a-service-and-a-configmap-each-do/)
 
 ### 2. Как Go-сервис должен получать конфигурацию, что говорит о ней 12-factor app и что происходит, если обязательного значения нет?
 

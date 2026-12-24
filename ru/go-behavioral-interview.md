@@ -8,67 +8,67 @@
 
 Опишите **сервисы, за которые отвечаете сейчас** (что они делают, какой у них трафик, дежурите ли вы по ним), затем расскажите, как вы пришли в Go, и почему следующим шагом вы видите именно эту команду.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76601)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/tell-me-about-your-backend-experience-with-go-and-the-systems-you-run-today/)
 
 ### 2. Почему вы ищете новое место и что привлекает вас в нашей бэкенд-команде?
 
 Дайте одну **причину, направленную вперёд**, и свяжите её с двумя конкретными вещами, которые вы узнали о системах или инженерной культуре этой компании.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76602)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/why-are-you-looking-to-move-on/)
 
 ### 3. Какая построенная вами бэкенд-система вызывает у вас больше всего гордости и какие решения в ней были вашими?
 
 Выберите систему, где **самым трудным была корректность или масштаб**, назовите бизнес-проблему, а затем разберите свои проектные решения и итог в цифрах.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76603)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/which-backend-system-you-built-makes-you-proudest/)
 
 ### 4. Какие навыки у вас как у Go-инженера самые сильные и где вам ещё нужно расти?
 
 Опирайте каждое утверждение на **доказательства из продакшена**: сильную сторону, которую показал инцидент или профиль, и пробел, замеченный в реальной работе, вместе с шагом, который вы делаете.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76604)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/what-are-your-strongest-skills-as-a-go-engineer/)
 
 ### 5. Каковы ваши ожидания по компенсации на этой бэкенд-роли?
 
 Назовите **вилку на основе рыночных данных** для Go-инженеров вашего уровня, сразу обозначьте основу (до или после налогов, в месяц или в год) и оставьте место для остального пакета.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76605)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/what-are-your-compensation-expectations-for-this-backend-role/)
 
 ### 6. Какие у вас вопросы к нам о дежурствах, деплое или о том, как работает бэкенд-команда?
 
 Спросите о **жизни в продакшене**: нагрузке на дежурных, скорости деплоя и том, кто чем владеет; такие вопросы показывают, что вы собираетесь эксплуатировать то, что строите.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76606)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/any-questions-for-us-about-on-call-deploys-or-how-the-backend-team-works/)
 
 ### 7. Какой баг в Go-сервисе дался вам тяжелее всего при отладке?
 
 Выберите баг, который **потребовал улик, а не интуиции**: покажите собранные профили или трейсы, гипотезы, которые они опровергли, причину и тест или алерт, которые теперь его сторожат.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76607)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/tell-me-about-the-hardest-bug-you-have-debugged-in-a-go-service/)
 
 ### 8. Расскажите об изменении, которое вы задеплоили и которое навредило продакшену. Что было дальше?
 
 Выберите свой неудачный деплой с **ограниченным влиянием**, покажите, как быстро вы его смягчили, а в конце расскажите о защите, которую добавили в пайплайн или код.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76608)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/tell-me-about-a-change-you-deployed-that-hurt-production/)
 
 ### 9. Расскажите об инциденте на дежурстве, который вы вели, от пейджа до постмортема.
 
 Рассказывайте по порядку: пейдж, **первое смягчение**, которое уменьшило влияние на пользователей, как вы держали всех в курсе, улики, которые привели к причине, и пункты постмортема, которые действительно выполнили.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76609)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/walk-me-through-an-on-call-incident-you-handled-from-the-page-to-the-postmortem/)
 
 ### 10. Расскажите о код-ревью, на котором вы с коллегой сильно разошлись во мнениях. Чем оно закончилось?
 
 Выберите спор на ревью и покажите, как вы **превратили его в эксперимент**, например бенчмарк, нагрузочный тест или прогон с детектором гонок, а затем как приняли решение и жили с ним.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76610)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/tell-me-about-a-code-review-where-you-and-a-colleague-strongly-disagreed/)
 
 ### 11. Ваша задача зависит от API другой команды. Как вы строите оценку и что делаете, когда их часть съезжает?
 
 Сначала проложите **критический путь через другие команды**: у каждой зависимости есть владелец и дата, а оценка остаётся диапазоном, который сдвигается в тот же день, что и зависимость.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76611)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/your-work-depends-on-another-teams-api/)
 
 ### 12. Расскажите о требовании продукта, которое было бы дорого обслуживать в продакшене. Что вы сделали?
 
@@ -80,13 +80,13 @@
 
 Покажите обе стороны: когда критикуют вас, **просите конкретный пример** и затем показывайте исправление; когда критикуете вы, называйте риск в коде, а не оценивайте человека, и держите блокеры отдельно от стиля.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76613)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/how-do-you-give-feedback-in-code-review-on-a-go-codebase/)
 
 ### 14. Расскажите о джуниор-инженере, которого вы подготовили к дежурствам и владению продакшеном. Как вы этого добились?
 
 Расскажите, как вы **сделали продакшен менее страшным** для человека: наблюдение за дежурством, репетиции на реальных инцидентах, постепенное владение и умолчания, с которыми каждый сервис стартует безопасно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/#q-76614)
+[Полный ответ →](https://irbisa.com/ru/topic/go-behavioral-interview/have-you-prepared-a-junior-engineer-for-on-call-and-production-ownership/)
 
 ### 15. Как вы убедили бизнес вложиться в надёжность бэкенда или техдолг вместо фич?
 

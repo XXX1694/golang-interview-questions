@@ -8,7 +8,7 @@ go.mod and MVS, build tags, embed, ldflags, linters, static binaries. Middle · 
 
 `GOROOT` is where the Go toolchain itself lives: the compiler, the `go` command and the standard library. `GOPATH` (default `~/go`) used to be the one workspace all your code had to sit in; with modules it only holds the download cache and installed binaries.
 
-[Full answer →](https://irbisa.com/topic/go-modules-tooling/#q-71017)
+[Full answer →](https://irbisa.com/topic/go-modules-tooling/what-are-goroot-and-gopath/)
 
 ### 2. What is the difference between a package and a module in Go?
 
@@ -20,7 +20,7 @@ A package is a directory of `.go` files with the same `package` clause: the unit
 
 `go.mod` decides: it declares the module path, the Go version and a minimum version for each dependency. `go.sum` is not a lock file but a list of checksums that the downloaded code for those versions must match.
 
-[Full answer →](https://irbisa.com/topic/go-modules-tooling/#q-71201)
+[Full answer →](https://irbisa.com/topic/go-modules-tooling/what-do-go-mod-and-go-sum-each-hold/)
 
 ### 4. What does `go mod tidy` do, how is `go get` different from editing `go.mod` by hand, and what does `go mod verify` check?
 
@@ -50,13 +50,13 @@ Use `go install <package>@<version>`. Since Go 1.18 `go get` only manages requir
 
 `gofmt` fixes layout, `go vet` finds code that compiles but is almost certainly wrong, `staticcheck` adds deeper bug and simplification checks, and `golangci-lint` runs those and many more in one pass with one config.
 
-[Full answer →](https://irbisa.com/topic/go-modules-tooling/#q-71216)
+[Full answer →](https://irbisa.com/topic/go-modules-tooling/what-do-gofmt-go-vet-staticcheck-and-golangci-lint-each-catch/)
 
 ### 9. How do you document Go code, and what do doc comments and `go doc` look like?
 
 A doc comment is a plain `//` comment directly above an exported declaration, starting with the name it describes. `go doc` and pkg.go.dev render it, so there is no separate documentation format to maintain.
 
-[Full answer →](https://irbisa.com/topic/go-modules-tooling/#q-71024)
+[Full answer →](https://irbisa.com/topic/go-modules-tooling/how-do-you-document-go-code/)
 
 ### 10. Given these requirements, which version of `golang.org/x/net` gets built, and why does Go need no lock file to keep it that way?
 
@@ -123,7 +123,7 @@ Go compiles and initialises packages one at a time in dependency order, and a cy
 
 A build constraint decides whether a file is part of the build for the current `GOOS`, `GOARCH`, Go version and `-tags`. Cross-compiling is just naming the target, `GOOS=linux GOARCH=arm64 go build`, with no extra toolchain as long as cgo is off.
 
-[Full answer →](https://irbisa.com/topic/go-modules-tooling/#q-71211)
+[Full answer →](https://irbisa.com/topic/go-modules-tooling/what-are-build-constraints-go-build-linux-go-suffixes/)
 
 ### 19. Built with `-ldflags="-X main.version=1.4.0 -X main.commit=abc -X main.buildTime=2026-10-14 -X main.env=prod"` and no `APP_ENV`. What does it print?
 

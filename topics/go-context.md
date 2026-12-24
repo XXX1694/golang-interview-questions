@@ -8,13 +8,13 @@ The context tree, timeouts, deadlines, values, cancellation propagation. Middle 
 
 A `context.Context` carries a cancellation signal, an optional deadline and request-scoped values across API boundaries and goroutines, so the whole call tree of one request can be stopped together.
 
-[Full answer →](https://irbisa.com/topic/go-context/#q-70417)
+[Full answer →](https://irbisa.com/topic/go-context/what-is-context-context-in-go-what-is-it-used-for/)
 
 ### 2. What is the difference between `context.Background()` and `context.TODO()`?
 
 At runtime there is none: both return an empty context that is never cancelled, has no deadline and holds no values. The difference is intent. `Background()` is a deliberate root, `TODO()` marks a spot where a real context should arrive later.
 
-[Full answer →](https://irbisa.com/topic/go-context/#q-70601)
+[Full answer →](https://irbisa.com/topic/go-context/what-is-the-difference-between-context-background-and-context-todo/)
 
 ### 3. What does this program print, and what does it show about how cancellation flows between parent and child contexts?
 

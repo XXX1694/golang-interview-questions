@@ -8,7 +8,7 @@ Partitions, consumer groups and offsets, replication and acks, delivery guarante
 
 Kafka is a distributed append-only log: a topic is split into partitions, each an ordered log, and consumers in a group share the partitions and record progress as an offset per partition. RabbitMQ is a message queue: messages are routed into queues, acknowledged one by one and deleted.
 
-[Full answer →](https://irbisa.com/topic/go-message-brokers/#q-71221)
+[Full answer →](https://irbisa.com/topic/go-message-brokers/explain-kafkas-topic-partition-consumer-group-and-offset/)
 
 ### 2. What exchange types does RabbitMQ have, and how do bindings and routing keys decide which queues receive a message?
 

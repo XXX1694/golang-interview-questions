@@ -8,7 +8,7 @@ go.mod и MVS, build-теги, embed, ldflags, линтеры, статичес�
 
 `GOROOT` указывает на место, где лежит сам тулчейн Go: компилятор, команда `go` и стандартная библиотека. `GOPATH` (по умолчанию `~/go`) раньше был единственным рабочим пространством, где обязан был лежать весь ваш код; с модулями в нём остались только кеш загрузок и установленные бинарники.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/#q-71017)
+[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/what-are-goroot-and-gopath/)
 
 ### 2. Чем пакет отличается от модуля в Go?
 
@@ -20,7 +20,7 @@ go.mod и MVS, build-теги, embed, ldflags, линтеры, статичес�
 
 Решает `go.mod`: в нём путь модуля, версия Go и минимальная версия каждой зависимости. `go.sum` не lock-файл, а список контрольных сумм, которым обязан соответствовать скачанный код этих версий.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/#q-71201)
+[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/what-do-go-mod-and-go-sum-each-hold/)
 
 ### 4. Что делает `go mod tidy`, чем `go get` отличается от ручной правки `go.mod` и что проверяет `go mod verify`?
 
@@ -50,13 +50,13 @@ go.mod и MVS, build-теги, embed, ldflags, линтеры, статичес�
 
 `gofmt` выравнивает форматирование, `go vet` находит код, который компилируется, но почти наверняка ошибочен, `staticcheck` добавляет более глубокие проверки на баги и упрощения, а `golangci-lint` гоняет их и многие другие за один проход с одним конфигом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/#q-71216)
+[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/what-do-gofmt-go-vet-staticcheck-and-golangci-lint-each-catch/)
 
 ### 9. Как документировать Go-код и как выглядят doc-комментарии и команда `go doc`?
 
 Doc-комментарием служит обычный комментарий `//` прямо над экспортируемым объявлением, который начинается с имени описываемой сущности. `go doc` и pkg.go.dev отображают его, так что отдельный формат документации поддерживать не нужно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/#q-71024)
+[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/how-do-you-document-go-code/)
 
 ### 10. Какая версия `golang.org/x/net` попадёт в сборку при таких требованиях и почему Go не нужен lock-файл, чтобы она не менялась?
 
@@ -123,7 +123,7 @@ Go компилирует и инициализирует пакеты по од
 
 Ограничение сборки (build constraint) решает, входит ли файл в сборку при текущих `GOOS`, `GOARCH`, версии Go и `-tags`. Кросс-компиляция сводится просто к указанию цели, `GOOS=linux GOARCH=arm64 go build`, без дополнительного тулчейна, пока cgo выключен.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/#q-71211)
+[Полный ответ →](https://irbisa.com/ru/topic/go-modules-tooling/what-are-build-constraints-go-build-linux-go-suffixes/)
 
 ### 19. Программа собрана с `-ldflags="-X main.version=1.4.0 -X main.commit=abc -X main.buildTime=2026-10-14 -X main.env=prod"` и запущена без `APP_ENV`. Что она напечатает?
 

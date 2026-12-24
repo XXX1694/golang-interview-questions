@@ -14,7 +14,7 @@ slog, Prometheus, OpenTelemetry, probes, SLOs, debugging a p99 spike. Senior · 
 
 Structured logging writes each event as a **fixed message plus typed key/value fields**, so the log store can filter and count by field instead of grepping text; `log/slog` (Go 1.21+) does this in the standard library.
 
-[Full answer →](https://irbisa.com/topic/go-observability/#q-71501)
+[Full answer →](https://irbisa.com/topic/go-observability/what-is-structured-logging-how-does-log-slog-do-it/)
 
 ### 3. Find the bug: failed charges show up as `ERROR` lines, but a log search on the `err` field never finds them.
 
@@ -47,13 +47,13 @@ Prometheus **pulls**: every scrape interval (typically 15–30 s) it sends `GET 
 
 A **counter** only goes up and is read through `rate()`; a **gauge** goes up and down and is read as is; a **histogram** counts observations into buckets so percentiles can be computed across pods; a **summary** computes percentiles inside one process. Latency goes into a histogram.
 
-[Full answer →](https://irbisa.com/topic/go-observability/#q-71318)
+[Full answer →](https://irbisa.com/topic/go-observability/what-is-the-difference-between-a-counter-a-gauge-a-histogram-and-a-summary/)
 
 ### 6. What are a trace, a span and a trace id, and how does the trace id travel from one service to the next?
 
 A **trace** is the whole journey of one request: a tree of **spans**, each one a timed operation (a handler, a query, an outgoing call) with attributes and a status. Every span of the request carries the same 128-bit **trace id**, plus its own span id and its parent's.
 
-[Full answer →](https://irbisa.com/topic/go-observability/#q-71319)
+[Full answer →](https://irbisa.com/topic/go-observability/what-are-a-trace-a-span-and-a-trace-id/)
 
 ### 7. What are SLI, SLO and SLA, and what is an error budget?
 
@@ -169,7 +169,7 @@ Two bugs: the `ctx` returned by `tracer.Start` is **discarded**, so the reposito
 
 **The Go SDK's default propagator is a no-op**: nothing writes or reads the W3C `traceparent` header until you call `otel.SetTextMapPropagator(...)`, in both processes.
 
-[Full answer →](https://irbisa.com/topic/go-observability/#q-71511)
+[Full answer →](https://irbisa.com/topic/go-observability/both-services-run-the-opentelemetry-sdk-yet-the-downstream-one-starts-a-brand/)
 
 ### 18. What do liveness, readiness and startup probes each decide, and what should each one check in a Go service?
 
@@ -205,7 +205,7 @@ Two bugs: the `ctx` returned by `tracer.Start` is **discarded**, so the reposito
 
 **A tripled p99 at flat CPU means waiting, not computing**: narrow with the labels you already have, open one trace from the slow bucket, then profile block, mutex or goroutine, not CPU.
 
-[Full answer →](https://irbisa.com/topic/go-observability/#q-71515)
+[Full answer →](https://irbisa.com/topic/go-observability/p99-tripled-at-14-05-with-flat-cpu-and-no-deploy/)
 
 ### 24. You get paged at 3am for `CPU > 80%` and `p99 > 500ms` alerts that clear before anyone looks, yet a real two-hour degradation paged nobody. How do you redesign alerting?
 

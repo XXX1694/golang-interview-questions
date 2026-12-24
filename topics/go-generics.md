@@ -8,7 +8,7 @@ Type parameters, constraints, type sets, inference, GC shape stenciling. Middle 
 
 Generics let one piece of code work over many types while the compiler still checks them: a `Stack[int]` accepts only `int`, needs no type assertions and stores values inline, while a `[]any` accepts anything and checks nothing until run time.
 
-[Full answer →](https://irbisa.com/topic/go-generics/#q-70711)
+[Full answer →](https://irbisa.com/topic/go-generics/what-do-generics-give-you-over-any-interface/)
 
 ### 2. How do you declare a generic function and a generic type in Go, say `Map`, `Filter` and a `Stack[T]` with methods?
 
@@ -166,7 +166,7 @@ An `iter.Seq[V]` is a `func(yield func(V) bool)`: you call `yield` for each valu
 
 Use a type parameter when the code is **the same for every type** and only the element type changes: containers, `slices`-style algorithms, operators like `+`. When the behaviour differs per type, use an interface; when there are only two or three types, concrete code is often clearer.
 
-[Full answer →](https://irbisa.com/topic/go-generics/#q-70716)
+[Full answer →](https://irbisa.com/topic/go-generics/when-is-a-type-parameter-the-wrong-tool/)
 
 ### 16. `Scale[E ~int32](s []E, c E) []E` accepts your `type Point []int32` but returns a plain `[]int32`. What signature keeps `Point`, and why does the call site not change?
 
