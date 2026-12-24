@@ -8,13 +8,13 @@ Channels, select, worker pools, goroutine leaks, errgroup. Middle · 25 question
 
 A goroutine is a function running concurrently under the Go runtime's own scheduler: it starts with a small stack that grows on demand, and the runtime multiplexes many goroutines onto a few OS threads, so starting one is cheap and needs no system call.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70217)
+[Full answer →](https://irbisa.com/topic/go-concurrency/what-is-a-goroutine/)
 
 ### 2. What is the difference between concurrency and parallelism?
 
 Concurrency is structuring a program as tasks that make progress independently; parallelism is executing several of them at the same instant on different cores. Concurrency is about design, parallelism about execution.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70218)
+[Full answer →](https://irbisa.com/topic/go-concurrency/what-is-the-difference-between-concurrency-and-parallelism/)
 
 ### 3. What happens to goroutines that are still running when `main` returns, and how do you make `main` wait for them?
 
@@ -32,19 +32,19 @@ Hand the result back through something the caller waits on: a channel, a pre-siz
 
 An unbuffered channel (`make(chan T)`) is a handoff: a send blocks until another goroutine receives, and a receive until someone sends. A buffered one (`make(chan T, n)`) blocks a send only when its `n` slots are full and a receive only when it is empty.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70402)
+[Full answer →](https://irbisa.com/topic/go-concurrency/what-is-the-difference-between-buffered-and-unbuffered-channels/)
 
 ### 6. What happens when you send to, receive from or close a closed channel, and what happens with a nil channel?
 
 On a closed channel a receive returns the remaining buffered values and then the zero value forever, while a send or a second `close` panics. On a nil channel a send or a receive blocks forever, and `close` panics.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70403)
+[Full answer →](https://irbisa.com/topic/go-concurrency/what-happens-when-you-send-to-receive-from-or-close-a-closed-channel/)
 
 ### 7. How does `select` work: what happens when several cases are ready, what is `default` for, and how do you add a timeout?
 
 `select` waits until one of its channel operations can proceed and runs that case, choosing at random if several are ready; `default` makes it non-blocking, and a timeout is just one more `case <-time.After(d)` or `case <-ctx.Done()`.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70405)
+[Full answer →](https://irbisa.com/topic/go-concurrency/how-does-select-work/)
 
 ### 8. What does this program print, and why does the runtime report a deadlock here but not in a hung production service?
 
@@ -125,13 +125,13 @@ A channel is a pointer to a runtime `hchan` struct: a lock, an optional ring buf
 
 Use a channel when ownership of data moves between goroutines or when you must wait on several events at once; use a mutex when goroutines share state with a short critical section. The proverb is about handing data over, not about guarding a field.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70416)
+[Full answer →](https://irbisa.com/topic/go-concurrency/when-do-you-use-a-channel-and-when-a-mutex/)
 
 ### 14. What is a goroutine leak, what typically causes one, and how do you detect it?
 
 A goroutine leak is a goroutine that never returns because it waits for something that will never happen; it keeps its stack and everything it references alive, so memory and the goroutine count grow with traffic.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70408)
+[Full answer →](https://irbisa.com/topic/go-concurrency/what-is-a-goroutine-leak-what-typically-causes-one/)
 
 ### 15. What is the difference between `time.After`, `time.NewTimer`, `time.NewTicker` and `time.AfterFunc`, and what changed for timers in Go 1.23?
 
@@ -143,7 +143,7 @@ A goroutine leak is a goroutine that never returns because it waits for somethin
 
 Start N goroutines that `range` over one jobs channel and send to one results channel; the producer closes jobs when it is done, and a separate goroutine closes results after `wg.Wait()`, which ends the caller's `range` over results.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70410)
+[Full answer →](https://irbisa.com/topic/go-concurrency/how-do-you-implement-a-worker-pool-in-go-collect-the-results-and-shut/)
 
 ### 17. How do you limit how many goroutines run at once, and how does that differ from a worker pool?
 
@@ -155,7 +155,7 @@ Use a buffered channel as a counting semaphore (`sem := make(chan struct{}, 8)`,
 
 Start one goroutine per input that copies its values to a shared output, plus one goroutine that closes the output once a `WaitGroup` says every copier is done. If an input never closes, the output never closes either, so the merge must also stop on `ctx.Done()`.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70407)
+[Full answer →](https://irbisa.com/topic/go-concurrency/how-do-you-merge-n-channels-into-one-fan-in/)
 
 ### 19. Write two goroutines that print the numbers 1 to N alternately: one prints the odd numbers, the other the even ones.
 
@@ -173,7 +173,7 @@ Use `errgroup.WithContext` from `golang.org/x/sync/errgroup`: every task started
 
 Use a token bucket: tokens refill at a fixed rate up to a burst size, each request takes one, and an empty bucket means wait or reject. In real code that is `rate.NewLimiter` from `golang.org/x/time/rate`, which is already goroutine-safe.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70223)
+[Full answer →](https://irbisa.com/topic/go-concurrency/how-would-you-implement-a-goroutine-safe-rate-limiter/)
 
 ### 22. How would you write a goroutine-safe in-memory cache with a TTL, without starting a goroutine per key?
 
@@ -185,7 +185,7 @@ Keep a map of entries with an expiry time behind a `sync.RWMutex`, treat expired
 
 Each stage takes an input channel, starts a goroutine that reads it, and returns an output channel it closes when done. Normal shutdown flows downstream through `close`; early shutdown must flow upstream through a shared `ctx.Done()` that every send selects on.
 
-[Full answer →](https://irbisa.com/topic/go-concurrency/#q-70413)
+[Full answer →](https://irbisa.com/topic/go-concurrency/how-do-you-build-a-pipeline-of-channel-stages/)
 
 ### 24. What is backpressure in a channel pipeline, what does a buffer actually buy you, and what do you do when the consumer is permanently slower?
 

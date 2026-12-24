@@ -14,7 +14,7 @@
 
 Образ (image) состоит из read-only стопки слоёв файловой системы и конфига (команда, переменные окружения, пользователь); контейнер является запущенным экземпляром образа с тонким записываемым слоем сверху; реестр (registry) хранит образы по имени и тегу. Слой содержит изменения файлов от одного шага сборки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-docker/#q-76801)
+[Полный ответ →](https://irbisa.com/ru/topic/go-docker/what-is-the-difference-between-an-image-a-container-and-a-registry/)
 
 ### 3. Что делают `RUN`, `CMD` и `ENTRYPOINT` в Dockerfile, и почему важна exec-форма `["/api"]`?
 

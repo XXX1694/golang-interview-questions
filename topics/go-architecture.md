@@ -51,19 +51,19 @@ It breaks the Liskov substitution principle: code written against `Cache` expect
 
 Dependency inversion is a design rule: business code depends on an interface it owns. Dependency injection is a technique: a component gets its dependencies passed in. Inversion of control is the wider idea that something else drives your code. A hand-wired `main` does DI without a container.
 
-[Full answer →](https://irbisa.com/topic/go-architecture/#q-74505)
+[Full answer →](https://irbisa.com/topic/go-architecture/what-is-the-difference-between-dependency-inversion-dependency-injection/)
 
 ### 6. How do you do dependency injection in Go, and do you need a framework like `wire` or `fx`?
 
 Pass dependencies in explicitly, as constructor parameters stored in struct fields, and wire the whole graph by hand in `main`. Most services need no framework, and the compiler already checks hand-written wiring.
 
-[Full answer →](https://irbisa.com/topic/go-architecture/#q-69908)
+[Full answer →](https://irbisa.com/topic/go-architecture/how-do-you-do-dependency-injection-in-go/)
 
 ### 7. Which classic design patterns do you actually use in Go, and which ones does the language make unnecessary or reduce to a single function?
 
 Most patterns survive but shrink to a language feature: Strategy is an interface or a function value, Decorator is middleware, Builder becomes functional options, Singleton is `sync.OnceValue`, Iterator is `iter.Seq`. Patterns built on inheritance have nothing to do in Go.
 
-[Full answer →](https://irbisa.com/topic/go-architecture/#q-74506)
+[Full answer →](https://irbisa.com/topic/go-architecture/which-classic-design-patterns-do-you-actually-use-in-go/)
 
 ### 8. How do you implement the Strategy pattern in Go, and when is a function type like `http.HandlerFunc` better than a one-method interface?
 
@@ -105,7 +105,7 @@ Both put the business rules in the centre and everything technical (HTTP, SQL, K
 
 It leaks when its signatures carry storage types or storage concepts, because then every caller depends on the database through the interface that was meant to hide it. A repository should take and return domain types, report domain errors, and offer queries named by intent.
 
-[Full answer →](https://irbisa.com/topic/go-architecture/#q-74510)
+[Full answer →](https://irbisa.com/topic/go-architecture/what-makes-a-repository-interface-leak-the-database-sql-rows-sql-fragments-orm/)
 
 ### 12. How do you keep a third-party SDK's types (a payment provider, an S3 client) out of your domain code, and what does an anti-corruption layer buy you?
 

@@ -8,7 +8,7 @@ database/sql pooling, transactions, NULLs, pgx, migrations. Middle · 25 questio
 
 `WHERE` filters rows before grouping; `HAVING` filters groups after the aggregates are computed. `INNER JOIN` keeps only rows that match on both sides, while `LEFT JOIN` keeps every row of the left table and fills the right side with NULLs.
 
-[Full answer →](https://irbisa.com/topic/go-databases/#q-70917)
+[Full answer →](https://irbisa.com/topic/go-databases/what-is-the-difference-between-where-and-having-and-between-inner-join-and-left/)
 
 ### 2. What do the first three normal forms require, and when would you denormalize a Postgres schema on purpose?
 
@@ -69,13 +69,13 @@ func exportUsers(ctx context.Context, db *sql.DB, w io.Writer) error {
 
 ACID: a transaction is all or nothing, keeps constraints true, is isolated from concurrent ones and survives a crash once committed. Isolation levels trade anomalies for aborts: Read Committed allows the most, Serializable none.
 
-[Full answer →](https://irbisa.com/topic/go-databases/#q-70918)
+[Full answer →](https://irbisa.com/topic/go-databases/what-does-acid-mean/)
 
 ### 9. What index types does PostgreSQL offer, when does a composite index help a query, and how do you read `EXPLAIN ANALYZE`?
 
 An index lets the database find rows without reading the whole table; B-tree is the default for equality, ranges and `ORDER BY`. A composite `(a, b)` index serves queries that filter on `a` first, and `EXPLAIN ANALYZE` shows whether it was used and where the time went.
 
-[Full answer →](https://irbisa.com/topic/go-databases/#q-70919)
+[Full answer →](https://irbisa.com/topic/go-databases/what-index-types-does-postgresql-offer-when-does-a-composite-index-help-a-query/)
 
 ### 10. This function places an order inside a transaction and passes its tests. Which two bugs will show up in production?
 
@@ -120,7 +120,7 @@ func (r *Repo) Search(ctx context.Context, q, sortBy string) (*sql.Rows, error) 
 
 `SetMaxOpenConns` caps the connections (unlimited by default), `SetMaxIdleConns` keeps some open between bursts (default 2), and `SetConnMaxLifetime` recycles them. Size the cap from the database's connection budget shared by every pod, then confirm it with `db.Stats()`.
 
-[Full answer →](https://irbisa.com/topic/go-databases/#q-71106)
+[Full answer →](https://irbisa.com/topic/go-databases/how-do-setmaxopenconns-setmaxidleconns-and-setconnmaxlifetime-work/)
 
 ### 13. What happens to a running query when the request's context is cancelled, and why do you still need `statement_timeout`?
 

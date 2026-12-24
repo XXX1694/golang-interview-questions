@@ -51,19 +51,19 @@ func (c *ReadOnlyCache) Set(context.Context, string, []byte) error { return ErrR
 
 Инверсия зависимостей задаёт правило: бизнес-код зависит от интерфейса, которым владеет сам. Внедрение зависимостей описывает приём: компонент получает зависимости снаружи. Инверсия управления шире: вашим кодом управляет кто-то другой. `main`, собранный вручную, делает DI без контейнера.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/#q-74505)
+[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/what-is-the-difference-between-dependency-inversion-dependency-injection/)
 
 ### 6. Как в Go делают внедрение зависимостей и нужен ли для этого фреймворк вроде `wire` или `fx`?
 
 Передавайте зависимости явно (параметрами конструктора, которые сохраняются в полях структуры) и собирайте весь граф вручную в `main`. Большинству сервисов фреймворк не нужен, а ручную сборку компилятор и так проверяет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/#q-69908)
+[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/how-do-you-do-dependency-injection-in-go/)
 
 ### 7. Какими классическими паттернами проектирования вы реально пользуетесь в Go, а какие язык делает ненужными или сводит к одной функции?
 
 Большинство паттернов остаются, но сжимаются до возможности языка: Strategy становится интерфейсом или функцией, Decorator превращается в middleware, Builder в функциональные опции, Singleton в `sync.OnceValue`, Iterator в `iter.Seq`. Паттернам, построенным на наследовании, в Go делать нечего.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/#q-74506)
+[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/which-classic-design-patterns-do-you-actually-use-in-go/)
 
 ### 8. Как реализовать паттерн Strategy в Go и когда функциональный тип вроде `http.HandlerFunc` лучше интерфейса с одним методом?
 
@@ -105,7 +105,7 @@ func (r *cachedRepo) Get(ctx context.Context, id int64) (User, error) {
 
 Он протекает, когда в его сигнатурах есть типы или понятия хранилища: тогда каждый вызывающий зависит от базы через интерфейс, который должен был её спрятать. Репозиторий принимает и возвращает доменные типы, сообщает доменные ошибки и предлагает запросы, названные по смыслу.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/#q-74510)
+[Полный ответ →](https://irbisa.com/ru/topic/go-architecture/what-makes-a-repository-interface-leak-the-database-sql-rows-sql-fragments-orm/)
 
 ### 12. Как не пустить типы стороннего SDK (платёжного провайдера, клиента S3) в доменный код и что даёт антикоррупционный слой (anti-corruption layer)?
 

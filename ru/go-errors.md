@@ -8,7 +8,7 @@ error как значение, обёртка через %w, errors.Is/As, panic
 
 Функция, которая может завершиться неудачей, возвращает `error` последним результатом, а вызывающий сразу проверяет `if err != nil`; `error` представляет собой встроенный интерфейс с единственным методом `Error() string`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70117)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/how-does-error-handling-work-in-go/)
 
 ### 2. Что такое sentinel-ошибка, как её объявить и сравнить и почему `errors.New("x") == errors.New("x")` даёт false?
 
@@ -20,19 +20,19 @@ Sentinel представляет собой ошибку-переменную �
 
 Текст ошибки пишут как **фрагмент, а не предложение**: с маленькой буквы, без точки в конце, без `failed to`. Контекст добавляют через `fmt.Errorf("operation: %w", err)`, и наверху стека всё читается одной строкой.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70302)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/what-are-the-conventions-for-the-text-of-a-go-error/)
 
 ### 4. Как создать свой тип ошибки и когда тип лучше, чем `errors.New` или `fmt.Errorf`?
 
 Любой тип с методом `Error() string` является ошибкой. Структуру заводят, когда вызывающему нужны данные о сбое (имя поля, код статуса, задержка перед повтором), а не только ответ «да/нет».
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70118)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/how-do-you-create-a-custom-error-type/)
 
 ### 5. Как работают `panic` и `recover` и где нужно вызвать `recover`, чтобы он перехватил панику?
 
 `panic` прерывает обычное выполнение и раскручивает текущую горутину, по пути выполняя её отложенные вызовы. `recover` останавливает раскрутку, но только если его вызывает напрямую отложенная функция паникующей горутины; в любом другом месте он возвращает `nil`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70304)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/how-do-panic-and-recover-work/)
 
 ### 6. Чем отличаются `panic`, `os.Exit` и `log.Fatal` и что в каждом случае происходит с отложенными вызовами?
 
@@ -44,13 +44,13 @@ Sentinel представляет собой ошибку-переменную �
 
 Панику оставляют для ошибок программиста, то есть состояний, означающих, что неверна сама программа; для всего, что может сломаться во время работы, возвращают `error`. Хелпер `MustX` служит санкционированным исключением: паникующий двойник `X` для значений, зашитых в исходник.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70312)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/when-is-it-acceptable-to-panic-instead-of-returning-an-error/)
 
 ### 8. Чем отличается `fmt.Errorf` с `%w` от `fmt.Errorf` с `%v` и когда стоит сознательно взять `%v`?
 
 `%w` оборачивает: новая ошибка хранит исходное значение и получает метод `Unwrap`, поэтому `errors.Is` и `errors.As` по-прежнему находят причину. `%v` лишь копирует текст, и цепочка на этом обрывается.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70305)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/what-is-the-difference-between-fmt-errorf-with-w-and-with-v/)
 
 ### 9. Что напечатает эта программа и где `errors.Is` прекращает обход цепочки?
 
@@ -79,7 +79,7 @@ func main() {
 
 Используйте `errors.As(err, &target)`: он обходит ту же цепочку, что и `errors.Is`, и присваивает первую ошибку нужного типа. Утверждение `err.(*ValidationError)` смотрит только на самое внешнее значение, а после `%w` это обёртка.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-errors/#q-70307)
+[Полный ответ →](https://irbisa.com/ru/topic/go-errors/how-do-you-get-a-typed-error-such-as-validationerror-out-of-a-wrapped-chain/)
 
 ### 11. Как сделать, чтобы ваш тип ошибки работал с `errors.Is` и `errors.As`: что делают методы `Unwrap` и `Is`?
 

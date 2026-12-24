@@ -8,7 +8,7 @@ Big O, hashing, two pointers, sliding window, stacks, binary search, heaps and g
 
 Big-O describes how an algorithm's time or memory grows with the input size n, ignoring constant factors: O(1) stays flat, O(n) doubles when n doubles, O(n²) quadruples. In a live round you state both the time and the extra memory of your solution.
 
-[Full answer →](https://irbisa.com/topic/go-coding-round/#q-74901)
+[Full answer →](https://irbisa.com/topic/go-coding-round/what-is-big-o-notation/)
 
 ### 2. Write a function that returns the intersection of two unsorted slices of any length. What does it cost, and what do you ask about duplicates first?
 

@@ -8,19 +8,19 @@ io и bufio, encoding/json, time, strconv, regexp, embed. Middle · 23 вопр�
 
 `encoding/json` видит только **экспортируемые поля**: те, что начинаются с заглавной буквы. Структура, у которой все поля с маленькой буквы, кодируется в `{}`, и ошибки при этом не будет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/#q-70801)
+[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/which-struct-fields-does-encoding-json-encode/)
 
 ### 2. Как прочитать файл в Go (`os.ReadFile`, `os.Open` с `bufio` или `io.Copy`) и когда что выбирать?
 
 `os.ReadFile` загружает весь файл в память одним вызовом и подходит для небольших файлов вроде конфигов. Всё большое или неограниченное открывают через `os.Open` и читают потоком как `io.Reader`: построчно через `bufio.Scanner` или кусками через `io.Copy`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/#q-70617)
+[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/how-do-you-read-a-file-in-go-os-readfile-os-open-with-bufio-or-io-copy/)
 
 ### 3. Что `bufio.Writer` делает с записанными в него байтами и почему перед закрытием файла обязателен `Flush`?
 
 `bufio.Writer` держит вывод в буфере в памяти (по умолчанию 4 КБ) и пишет в нижележащий файл, только когда буфер заполнился или когда вы вызвали **`Flush`**.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/#q-70803)
+[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/what-does-a-bufio-writer-do-with-the-bytes-you-write-into-it/)
 
 ### 4. Что выведет этот код и как правильно превратить число в строку и обратно?
 
@@ -72,7 +72,7 @@ Layout в Go представляет собой **пример одного э�
 
 `omitempty` пропускает `false`, `0`, `""`, nil-указатели и интерфейсы, а также слайсы, мапы и массивы нулевой длины; структура для него пустой не бывает, поэтому нулевой `time.Time` уходит как `"0001-01-01T00:00:00Z"`. `omitzero` (Go 1.24) пропускает поле с нулевым значением его типа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/#q-70808)
+[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/what-does-omitempty-treat-as-empty/)
 
 ### 11. Ретранслятор вебхуков декодирует payload в `map[string]any` и кодирует обратно. Что выведет этот код и почему большие id приходят изменёнными?
 
@@ -97,7 +97,7 @@ func main() {
 
 Неизвестные ключи **молча отбрасываются**, поэтому переименованный ключ исчез, а `MaxConns` остался нулём; известные ключи к тому же сопоставляются **без учёта регистра**, что прячет другие опечатки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/#q-70810)
+[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/config-key-max-conns-became-maxconnections-and-the-service-booted-silently/)
 
 ### 13. Найдите баг: у некоторых заказов появляется купон, которого клиент не вводил.
 
@@ -155,7 +155,7 @@ func (e Event) MarshalJSON() ([]byte, error) {
 
 Пакет `reflect` позволяет коду изучать и менять значения, тип которых известен только во время выполнения: их вид, поля, теги структур и методы. На нём построены `encoding/json`, `fmt`, `text/template` и сканирование в `database/sql`, и так они работают с вашими типами без сгенерированного кода.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/#q-70621)
+[Полный ответ →](https://irbisa.com/ru/topic/go-stdlib/what-is-reflection-in-go-where-does-the-standard-library-rely-on-it/)
 
 ### 17. Почему `regexp` в Go гарантированно работает за линейное время и чего он не умеет?
 

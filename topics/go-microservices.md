@@ -8,13 +8,13 @@ gRPC and protobuf evolution, deadlines, sync vs async calls, outbox and sagas, r
 
 gRPC is an RPC framework over HTTP/2 that uses Protocol Buffers (a typed, binary schema in a `.proto` file) to generate client and server code. Choose it for calls between your own services; keep REST/JSON for browsers and public APIs.
 
-[Full answer →](https://irbisa.com/topic/go-microservices/#q-71410)
+[Full answer →](https://irbisa.com/topic/go-microservices/what-are-grpc-and-protocol-buffers/)
 
 ### 2. What are the trade-offs between a monolith and microservices, and which would you choose for a five-person startup?
 
 A monolith is one deployable unit; microservices are independently deployed services, each owning its data. They buy team autonomy and independent scaling, paid for with network failures, distributed data and heavy operations, so a five-person team starts with a modular monolith.
 
-[Full answer →](https://irbisa.com/topic/go-microservices/#q-71219)
+[Full answer →](https://irbisa.com/topic/go-microservices/what-are-the-trade-offs-between-a-monolith-and-microservices/)
 
 ### 3. When should services talk synchronously over REST or gRPC, and when through a message broker? What does the asynchronous option cost?
 
@@ -132,7 +132,7 @@ gRPC retries a failed call by itself when the service config has a `retryPolicy`
 
 A circuit breaker wraps calls to one dependency and stops calling it once failures cross a threshold, failing fast instead of waiting on timeouts. It goes from closed to open on failures, to half-open after a cool-down to let a few trial calls through, and back to closed if they succeed.
 
-[Full answer →](https://irbisa.com/topic/go-microservices/#q-71223)
+[Full answer →](https://irbisa.com/topic/go-microservices/what-does-a-circuit-breaker-do-what-are-its-three-states/)
 
 ### 15. Find the bug: a week after a deploy, this circuit breaker keeps opening for 30 s at a time, though the dependency fails one call in a thousand.
 
@@ -169,7 +169,7 @@ kube-proxy balances connections, not requests, and gRPC sends every call as a st
 
 Retries multiply load exactly when capacity is lowest (three attempts at each of three hops is up to 27 times the traffic), and 30 s timeouts keep every stuck request holding a goroutine and a pooled connection until the shared caller runs out of goroutines and connections for everyone.
 
-[Full answer →](https://irbisa.com/topic/go-microservices/#q-71416)
+[Full answer →](https://irbisa.com/topic/go-microservices/a-dependencys-p99-jumps-from-400-ms-to-6-s-and-four-services-behind-a-shared/)
 
 ### 18. Some orders never get their `OrderCreated` event, and publishing before the commit instead gives events for orders that rolled back. Which pattern fixes both?
 

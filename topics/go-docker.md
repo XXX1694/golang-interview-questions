@@ -14,7 +14,7 @@ A container is an ordinary Linux process that the kernel isolates: namespaces gi
 
 An image is a read-only stack of filesystem layers plus a config (command, environment, user); a container is a running instance of an image with a thin writable layer on top; a registry stores images by name and tag. A layer holds the file changes of one build step.
 
-[Full answer →](https://irbisa.com/topic/go-docker/#q-76801)
+[Full answer →](https://irbisa.com/topic/go-docker/what-is-the-difference-between-an-image-a-container-and-a-registry/)
 
 ### 3. What do `RUN`, `CMD` and `ENTRYPOINT` do in a Dockerfile, and why does the exec form `["/api"]` matter?
 

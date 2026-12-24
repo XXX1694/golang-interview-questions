@@ -8,7 +8,7 @@ Structs, embedding, method sets, implicit interfaces, type switches. Junior · 2
 
 Go has no classes and no inheritance. Methods attach to any named type, encapsulation works per package through capitalised names, reuse comes from composition and embedding, and polymorphism comes from interfaces.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-69901)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/how-does-go-do-oop-without-classes/)
 
 ### 2. What is the difference between a keyed struct literal `T{Name: v}` and a positional one `T{v1, v2}`, and which should you write?
 
@@ -38,19 +38,19 @@ A struct is comparable only if every one of its fields is comparable, so one sli
 
 An interface is a set of method signatures, and any type that has those methods satisfies it automatically; there is no `implements` declaration. The type and the interface need not know about each other, so you can write an interface for a type you do not own.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-69904)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/what-is-an-interface-in-go/)
 
 ### 7. What is the empty interface `any`, when is it the right type, and when should you use generics instead?
 
 `any` is an alias for `interface{}`, the interface with no methods, so every type satisfies it. Use it when values of genuinely unknown type pass through (`fmt`, JSON, context values) and generics when the type varies between callers but is fixed for each call.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-69905)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/what-is-the-empty-interface-any-when-is-it-the-right-type/)
 
 ### 8. What is the difference between a type assertion `v.(T)` and a type switch, and what happens when an assertion fails with and without `ok`?
 
 A type assertion checks for one type: `s := v.(string)` panics if the value inside is not a `string`, while `s, ok := v.(string)` gives the zero value and `false`. A type switch tests several types in one statement and binds the value with the matching type in each case.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-70104)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/what-is-the-difference-between-a-type-assertion-v-t-and-a-type-switch/)
 
 ### 9. What is `fmt.Stringer`, and why does `fmt.Sprintf("%v", u)` inside `func (u User) String() string` overflow the stack?
 
@@ -62,13 +62,13 @@ A type assertion checks for one type: `s := v.(string)` panics if the value insi
 
 Use a pointer receiver when the method changes the receiver, when the struct holds something that must not be copied such as a `sync.Mutex`, or when copying it is measurably expensive. Otherwise a value receiver is fine; it always works on a copy.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-70105)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/when-do-you-give-a-method-a-pointer-receiver-instead-of-a-value-receiver/)
 
 ### 11. What is a method set, and why does `Worker{}` not satisfy an interface whose `Run` method has a pointer receiver?
 
 The method set of `T` holds only its value-receiver methods; the method set of `*T` holds both kinds. Interface satisfaction reads the method set, so a `Worker` value has no `Run` and only `*Worker` implements the interface.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-70106)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/what-is-a-method-set/)
 
 ### 12. Go has no constructors. What is the `NewT` convention, and when do you reach for functional options?
 
@@ -133,7 +133,7 @@ Embedding `time.Time` promotes its `MarshalJSON` to `Event`, so `Event` itself i
 
 A struct tag is a string attached to a field, kept in the type's metadata and read at run time through `reflect.StructField.Tag`. The compiler does not check it, so a malformed tag is silently ignored and the package falls back to its defaults.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-70110)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/what-is-a-struct-tag-how-do-packages-like-encoding-json-read-it/)
 
 ### 17. Go has no `implements` keyword. How do you make the compiler check that a type satisfies an interface right where the type is defined?
 
@@ -145,7 +145,7 @@ Add `var _ Store = (*PostgresStore)(nil)` next to the type. It assigns a typed n
 
 Declare an interface in the package that uses it, with only the methods that package calls, and have constructors return concrete types. The consumer then depends on a small contract, and the producer stays free to add methods without breaking anyone.
 
-[Full answer →](https://irbisa.com/topic/go-structs-interfaces/#q-70112)
+[Full answer →](https://irbisa.com/topic/go-structs-interfaces/where-should-an-interface-be-declared-in-go/)
 
 ### 19. What does this code print, and why does calling a method on a nil pointer not panic?
 

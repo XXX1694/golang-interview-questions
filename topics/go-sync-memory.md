@@ -8,7 +8,7 @@ Mutexes, sync.Once, atomics, happens-before, the race detector. Middle · 22 que
 
 `sync` has locks (`Mutex`, `RWMutex`), coordination tools (`WaitGroup`, `Once`, `Cond`) and two special containers (`Map`, `Pool`); `sync/atomic` adds lock-free operations on single values. Channels are the other tool, for handing data from one goroutine to another.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70317)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/which-synchronisation-primitives-does-the-sync-package-give-you/)
 
 ### 2. What is wrong with this `WaitGroup` code, and how does `wg.Go` from Go 1.25 rule the bug out?
 
@@ -102,13 +102,13 @@ func (h *Hub) Publish(msg string) {
 
 **Use `sync.Once`, or since Go 1.21 `sync.OnceValue`: the init function runs exactly once for all callers, and every caller returns only after it has finished.** A plain nil check gives neither guarantee.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70504)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/how-do-you-build-a-thread-safe-lazy-singleton-in-go/)
 
 ### 8. What is the difference between a data race and a race condition, and why can `-race` stay green while a mutex-guarded balance goes negative?
 
 A **data race** is two goroutines touching the same memory at the same time, at least one writing, with no synchronisation; a **race condition** is a logic bug where the result depends on timing. `-race` finds only the first, so code where every access is locked can still be wrong.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70505)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/what-is-the-difference-between-a-data-race-and-a-race-condition/)
 
 ### 9. Why is an unsynchronised `bool` stop flag a bug, even if "at worst a goroutine reads a stale value" and a single byte cannot tear?
 
@@ -120,7 +120,7 @@ A **data race** does not just hand you a stale value: the compiler and the CPU m
 
 An atomic makes one read, write or read-modify-write of a single value indivisible and visible to other goroutines, without a lock. Use it for a counter, a flag or swapping one pointer; switch to a `Mutex` as soon as two values, or a check and an update, must change together.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70320)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/what-does-sync-atomic-give-you/)
 
 ### 11. This gauge should keep the highest value seen. Every access is atomic and `-race` is clean, yet the reported maximum is sometimes too low. Why, and what is the fix?
 
@@ -142,25 +142,25 @@ func (g *Gauge) Observe(n int64) {
 
 `Mutex` lets one goroutine in at a time; `RWMutex` lets many readers in together and gives writers exclusive access. But every `RLock` and `RUnlock` is an atomic update of one shared reader counter, so for a short read the readers still fight over one cache line and nothing is gained.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70507)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/what-is-the-difference-between-sync-mutex-and-sync-rwmutex/)
 
 ### 13. How does `sync.Mutex` work inside, and what are its normal and starvation modes?
 
 A `Mutex` is two fields: a `state` word (locked, woken and starving bits plus a waiter count) and a semaphore. `Lock` first tries one compare-and-swap from 0 to locked; only if that fails does it spin briefly and then park the goroutine on the semaphore queue.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70321)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/how-does-sync-mutex-work-inside/)
 
 ### 14. What is `sync.Map`, and when is it better or worse than a plain `map` behind a `Mutex`?
 
 `sync.Map` is a concurrent map tuned for the two cases its documentation names: keys written once and read many times, like a cache that only grows, and goroutines working on disjoint sets of keys. For everything else the docs recommend a plain `map` with your own lock.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70509)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/what-is-sync-map-and-when-is-it-better-or-worse-than-a-plain-map-behind-a-mutex/)
 
 ### 15. How does the race detector work, and what can it not find?
 
 `-race` instruments every memory access at compile time and, at run time, tracks which accesses are ordered by locks, channels and atomics. Two accesses to the same address, at least one a write, with no ordering between them are reported as `WARNING: DATA RACE` with both stacks.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70510)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/how-does-the-race-detector-work/)
 
 ### 16. How does `sync.Cond` work, and why do most Go codebases use a channel instead?
 
@@ -203,7 +203,7 @@ func (r *Registry) Snapshot() map[string]Peer {
 
 Happens-before is the ordering the memory model guarantees: if write w happens before read r, r sees w or a later write. Inside one goroutine program order provides it; between goroutines only channels, locks, `Once`, `WaitGroup` and atomics do.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70513)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/what-does-happens-before-mean-in-the-go-memory-model/)
 
 ### 20. Why is double-checked locking on a plain pointer broken in Go, and how do you hot-swap a config that every request reads?
 
@@ -215,7 +215,7 @@ Happens-before is the ordering the memory model guarantees: if write w happens b
 
 **A lock-order inversion: `transfer(x, y)` locks x then y while `transfer(y, x)` locks y then x, so each waits for the lock the other holds.** The fix is one fixed order that every acquisition path obeys.
 
-[Full answer →](https://irbisa.com/topic/go-sync-memory/#q-70515)
+[Full answer →](https://irbisa.com/topic/go-sync-memory/calls-to-transfer-a-b-and-transfer-b-a-hang-forever-while-the-rest/)
 
 ### 22. Per-shard counters in a `[]struct{ n atomic.Int64 }` get slower per operation as cores are added, though no two goroutines touch the same element. Why?
 

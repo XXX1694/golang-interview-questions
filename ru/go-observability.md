@@ -14,7 +14,7 @@ slog, Prometheus, OpenTelemetry, пробы, SLO, разбор всплеска 
 
 Структурированное логирование пишет каждое событие как **постоянное сообщение плюс типизированные пары ключ/значение**, поэтому хранилище логов умеет фильтровать и считать по полям, а не грепать текст; `log/slog` (Go 1.21+) делает это в стандартной библиотеке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-observability/#q-71501)
+[Полный ответ →](https://irbisa.com/ru/topic/go-observability/what-is-structured-logging-how-does-log-slog-do-it/)
 
 ### 3. Найдите баг: неудачные списания попадают в лог строками `ERROR`, но поиск по полю `err` их не находит.
 
@@ -47,13 +47,13 @@ Prometheus **тянет** (pull): раз в интервал скрейпа (о�
 
 **Counter** только растёт и читается через `rate()`; **gauge** ходит вверх и вниз и читается как есть; **histogram** раскладывает наблюдения по бакетам, чтобы перцентили можно было посчитать по всем подам; **summary** считает перцентили внутри одного процесса. Задержку кладут в гистограмму.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-observability/#q-71318)
+[Полный ответ →](https://irbisa.com/ru/topic/go-observability/what-is-the-difference-between-a-counter-a-gauge-a-histogram-and-a-summary/)
 
 ### 6. Что такое трейс, спан и trace id и как trace id переходит из одного сервиса в другой?
 
 **Трейс** описывает весь путь одного запроса: дерево **спанов**, где каждый спан соответствует одной замеренной операции (хендлер, запрос в базу, исходящий вызов) с атрибутами и статусом. Все спаны запроса несут один и тот же 128-битный **trace id**, а также свой span id и id родителя.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-observability/#q-71319)
+[Полный ответ →](https://irbisa.com/ru/topic/go-observability/what-are-a-trace-a-span-and-a-trace-id/)
 
 ### 7. Что такое SLI, SLO и SLA и что такое бюджет ошибок?
 
@@ -169,7 +169,7 @@ func (s *Service) GetOrder(ctx context.Context, id string) (Order, error) {
 
 **Пропагатор в Go SDK по умолчанию пустой**: пока вы не вызовете `otel.SetTextMapPropagator(...)` (причём в обоих процессах), заголовок W3C `traceparent` никто не пишет и не читает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-observability/#q-71511)
+[Полный ответ →](https://irbisa.com/ru/topic/go-observability/both-services-run-the-opentelemetry-sdk-yet-the-downstream-one-starts-a-brand/)
 
 ### 18. Что решает каждая из проб (liveness, readiness и startup) и что каждая из них должна проверять в Go-сервисе?
 
@@ -205,7 +205,7 @@ func (s *Service) GetOrder(ctx context.Context, id string) (Order, error) {
 
 **Утроившийся p99 при ровном CPU означает ожидание, а не вычисления**: сужайте по уже готовым лейблам, откройте один трейс из медленного бакета и берите профиль block, mutex или goroutine, а не CPU.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-observability/#q-71515)
+[Полный ответ →](https://irbisa.com/ru/topic/go-observability/p99-tripled-at-14-05-with-flat-cpu-and-no-deploy/)
 
 ### 24. Вас будят в три ночи алерты `CPU > 80%` и `p99 > 500ms`, которые гаснут раньше, чем кто-то посмотрит, а настоящая двухчасовая деградация не разбудила никого. Как переделать алертинг?
 

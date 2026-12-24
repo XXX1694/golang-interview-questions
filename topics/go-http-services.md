@@ -8,7 +8,7 @@ net/http, ServeMux patterns, middleware, timeouts, graceful shutdown. Middle · 
 
 `http.Handler` is any type with a `ServeHTTP(w, r)` method; `http.HandlerFunc` turns a plain function into one; `http.ServeMux` is a handler that routes each request to another handler by its pattern. `http.ListenAndServe(addr, mux)` then serves it.
 
-[Full answer →](https://irbisa.com/topic/go-http-services/#q-71001)
+[Full answer →](https://irbisa.com/topic/go-http-services/how-do-you-write-a-minimal-http-server-with-net-http/)
 
 ### 2. How do you read a path parameter, a query parameter, a header and a JSON body in a handler, and send back a JSON response?
 
@@ -54,7 +54,7 @@ The server runs each connection in its own goroutine, and with HTTP/2 each reque
 
 Middleware is a function `func(http.Handler) http.Handler` that wraps the next handler and runs code before and after it. Logging the status needs a wrapper around `ResponseWriter`, and the request ID travels down the chain in `r.Context()`.
 
-[Full answer →](https://irbisa.com/topic/go-http-services/#q-70820)
+[Full answer →](https://irbisa.com/topic/go-http-services/what-is-middleware-in-go/)
 
 ### 8. In what order does a middleware chain like `a(b(c(mux)))` run, and where do request ID, logging, recovery, CORS and auth belong in it?
 
@@ -103,13 +103,13 @@ Return a stable JSON error body (RFC 9457 problem details, `application/problem+
 
 Handlers deal only with HTTP, a service layer holds the business rules, and a repository hides the database. Dependencies point inward and are passed in as struct fields built once in `main`, with no package-level globals, so each test can build its own copy.
 
-[Full answer →](https://irbisa.com/topic/go-http-services/#q-71006)
+[Full answer →](https://irbisa.com/topic/go-http-services/how-would-you-structure-a-go-rest-service-into-handler-service-and-repository/)
 
 ### 13. How would you design a REST API for a resource such as blog posts: URLs, methods, pagination and versioning?
 
 Model nouns as resources (`/posts`, `/posts/{id}`, `/posts/{id}/comments`), let the HTTP method carry the action, return honest status codes, paginate every list, and version the API so existing clients never break.
 
-[Full answer →](https://irbisa.com/topic/go-http-services/#q-70821)
+[Full answer →](https://irbisa.com/topic/go-http-services/how-would-you-design-a-rest-api-for-a-resource-such-as-blog-posts/)
 
 ### 14. For a new service, would you use the standard `net/http` mux, chi, gin, echo or fiber, and what does each choice cost?
 
@@ -133,7 +133,7 @@ Keep a token bucket per client (`golang.org/x/time/rate` provides one) and check
 
 Catch the signal with `signal.NotifyContext`, then call `srv.Shutdown(ctx)` with a fresh timeout context: it stops accepting, closes idle connections and waits for active requests to finish. `srv.Close()` cuts live connections instead, which is what resets in-flight requests.
 
-[Full answer →](https://irbisa.com/topic/go-http-services/#q-71008)
+[Full answer →](https://irbisa.com/topic/go-http-services/how-do-you-shut-down-a-go-http-server-gracefully-on-sigterm-without-dropping/)
 
 ### 18. This handler starts a slow export in the background and answers `202 Accepted`. What is wrong with it?
 

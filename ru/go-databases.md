@@ -8,7 +8,7 @@
 
 `WHERE` фильтрует строки до группировки, а `HAVING` фильтрует группы после того, как посчитаны агрегаты. `INNER JOIN` оставляет только строки, у которых нашлась пара с обеих сторон, а `LEFT JOIN` сохраняет каждую строку левой таблицы и заполняет правую сторону NULL.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-databases/#q-70917)
+[Полный ответ →](https://irbisa.com/ru/topic/go-databases/what-is-the-difference-between-where-and-having-and-between-inner-join-and-left/)
 
 ### 2. Что требуют первые три нормальные формы и когда схему Postgres денормализуют намеренно?
 
@@ -69,13 +69,13 @@ func exportUsers(ctx context.Context, db *sql.DB, w io.Writer) error {
 
 ACID: транзакция выполняется целиком или никак, сохраняет ограничения, изолирована от параллельных и после коммита переживает падение. Уровни изоляции меняют аномалии на откаты: Read Committed допускает больше всего, а Serializable не допускает ни одной.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-databases/#q-70918)
+[Полный ответ →](https://irbisa.com/ru/topic/go-databases/what-does-acid-mean/)
 
 ### 9. Какие типы индексов есть в PostgreSQL, когда составной индекс помогает запросу и как читать `EXPLAIN ANALYZE`?
 
 Индекс позволяет найти строки, не читая всю таблицу; B-tree служит индексом по умолчанию для равенства, диапазонов и `ORDER BY`. Составной индекс `(a, b)` обслуживает запросы, которые фильтруют сначала по `a`, а `EXPLAIN ANALYZE` показывает, использовался ли он и куда ушло время.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-databases/#q-70919)
+[Полный ответ →](https://irbisa.com/ru/topic/go-databases/what-index-types-does-postgresql-offer-when-does-a-composite-index-help-a-query/)
 
 ### 10. Эта функция оформляет заказ в транзакции и проходит тесты. Какие две ошибки проявятся в продакшене?
 
@@ -120,7 +120,7 @@ func (r *Repo) Search(ctx context.Context, q, sortBy string) (*sql.Rows, error) 
 
 `SetMaxOpenConns` ограничивает число соединений (по умолчанию без лимита), `SetMaxIdleConns` держит часть из них открытыми между всплесками (по умолчанию 2), а `SetConnMaxLifetime` их пересоздаёт. Лимит подбирайте из бюджета соединений базы, общего на все поды, и проверяйте через `db.Stats()`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/go-databases/#q-71106)
+[Полный ответ →](https://irbisa.com/ru/topic/go-databases/how-do-setmaxopenconns-setmaxidleconns-and-setconnmaxlifetime-work/)
 
 ### 13. Что происходит с выполняющимся запросом, когда контекст запроса отменён, и зачем всё равно нужен `statement_timeout`?
 
